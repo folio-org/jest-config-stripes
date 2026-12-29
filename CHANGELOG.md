@@ -5,6 +5,7 @@
 * **BREAKING** Supply Jest v30. Convert from CJS to ESM. Refs STRIPES-1042.
 * `@swc/jest` is FAST. Just transform all files. Refs STRIPES-1050.
 * Omit `regenerator-runtime`; `async` support is universal now. Refs STRIPES-1056.
+* Parse `.ts` and `.tsx` files as TypeScript; `@swc/jest` was parsing them as ECMAScript. Refs STRIPES-1064.
 
 ## 4.0.0 IN PROGRESS
 
