@@ -34,10 +34,11 @@ export default {
     testMatch: ['**/(lib|src)/**/?(*.)test.{js,jsx,ts,tsx}'],
     testPathIgnorePatterns: ['/node_modules/', '/test/bigtest/', '/test/ui-testing/'],
     transform: {
-      '^.+\\.(js|jsx|ts|tsx)$': [
+      '^.+\\.(js|jsx)$': [
         '@swc/jest', {
           "jsc": {
             "parser": {
+              "syntax": "ecmascript",
               "jsx": true,
             },
             transform: {
@@ -45,7 +46,20 @@ export default {
             },
           }
         },
-      ]
+      ],
+      '^.+\\.(ts|tsx)$': [
+        '@swc/jest', {
+          "jsc": {
+            "parser": {
+              "syntax": "typescript",
+              "tsx": true,
+            },
+            transform: {
+              react: { runtime: 'automatic' },
+            },
+          }
+        },
+      ],
     },
     transformIgnorePatterns: [],
   }
